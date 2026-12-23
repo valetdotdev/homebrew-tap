@@ -1,25 +1,25 @@
 class Valet < Formula
   desc "Valet runs your agents"
   homepage "https://valet.dev"
-  version "0.1.124"
+  version "0.1.125"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/valetdotdev/homebrew-tap/releases/download/valet-cli-v#{version}/valet-cli-#{version}-darwin-arm64.tar.gz"
-      sha256 "4e147cfe72a7d51a0d09c9d92cceb6e9136fa7a89ecfddbd6e8e6bc943818c67"
+      sha256 "eec15f55beee033a14504d02e13097e47797de12cc27ce4ca2b917d51a19d993"
     else
       url "https://github.com/valetdotdev/homebrew-tap/releases/download/valet-cli-v#{version}/valet-cli-#{version}-darwin-amd64.tar.gz"
-      sha256 "44e9869e34ecab65ab06c7ae22378d11dce82fd9950f49c3160287f9d5be1e53"
+      sha256 "9562beeda5af0f4368e2c54ea39e58c1c192665134c555fe9555714fddb853fc"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/valetdotdev/homebrew-tap/releases/download/valet-cli-v#{version}/valet-cli-#{version}-linux-arm64.tar.gz"
-      sha256 "9639a41e437b58028013e78c5ff6a7b7b2b60bf5c9aeeb128238e1aedf972f5f"
+      sha256 "74dabb55b82e18522248a34b487a1acca8762be6195e7ae548ebf880788cc5e5"
     else
       url "https://github.com/valetdotdev/homebrew-tap/releases/download/valet-cli-v#{version}/valet-cli-#{version}-linux-amd64.tar.gz"
-      sha256 "a5baa30f58590f32d7c747bf5bb18b33d4a85be1ab354a34fcc6c25b8a116806"
+      sha256 "9a23a95480f4edfee254054945a5e3ca34324f3eca0bf3e5b2b25d5dec68636b"
     end
   end
 
@@ -28,6 +28,6 @@ class Valet < Formula
   end
 
   test do
-    assert_match "0.1.124", shell_output("#{bin}/valet version")
+    assert_match "0.1.125", shell_output("#{bin}/valet version")
   end
 end
